@@ -9,6 +9,7 @@ fn main() {
     }
     let mut sorted: Vec<_> = ocur.iter().collect();
 
+    // for part 2 just remove the reverse
     sorted.sort_by_key(|(_, i)| Reverse(*i));
 
     let mut mult = 1;
@@ -17,5 +18,5 @@ fn main() {
         mult *= sorted[i].0.parse::<i32>().unwrap();
     }
 
-    println!("{:?}", mult)
+    println!("{}", mult)
 }
