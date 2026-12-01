@@ -12,11 +12,11 @@ fn main() {
     // for part 2 just remove the reverse
     sorted.sort_by_key(|(_, i)| Reverse(*i));
 
-    let mut mult = 1;
-
-    for i in 0..3 {
-        mult *= sorted[i].0.parse::<i32>().unwrap();
-    }
+    let mult: i32 = sorted
+        .iter()
+        .take(3)
+        .map(|item| item.0.parse::<i32>().unwrap())
+        .product();
 
     println!("{}", mult)
 }
